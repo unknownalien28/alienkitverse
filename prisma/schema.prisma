@@ -1,0 +1,46 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+enum UserRole {
+  CUSTOMER
+  ADMIN
+}
+
+enum ProductVersion {
+  AUTHENTIC
+  REPLICA
+}
+
+model User {
+  id        String   @id @default(cuid())
+  name      String?
+  email     String   @unique
+  password  String?
+  role      UserRole @default(CUSTOMER)
+  createdAt DateTime @default(now())
+}
+
+model Product {
+  id        String         @id @default(cuid())
+  name      String
+  club      String
+  league    String
+  season    String
+  category  String
+  kitType   String
+  version   ProductVersion
+  priceNGN  Int
+  priceUSD  Int
+  stock     Int            @default(0)
+  sizesJson  String   // JSON string e.g. ["S","M","L","XL"]
+  imagesJson String   // JSON string e.g. ["/uploads/a.jpg","/uploads/b.jpg"]
+  featured  Boolean        @default(false)
+  createdAt DateTime       @default(now())
+  updatedAt DateTime       @updatedAt
+}
